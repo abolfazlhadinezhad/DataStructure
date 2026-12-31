@@ -99,23 +99,17 @@ async function refresh(reset = true) {
   const current = ++revision
   $('#refresh').disabled = true
   try {
-    const [users, messages] = await Promise.all([
-      api('users'), api('messages?order=' + order)
-    ])
-    let shown = messages
-    if (query) {
-      try { shown = [await api('messages/' + query)] }
-      catch (error) {
-        if (error.status !== 404) throw error
-        shown = []
-      }
-    }
+    const request = query ? api('messages/' + query).then(post => [post]).catch(error => {
+      if (error.status !== 404) throw error
+      return []
+    }) : api('messages?order=' + order)
+    const [users, shown] = await Promise.all([api('users'), request])
     if (current !== revision) return
     members = users
     $('#count').textContent = fa(users.length)
     $('#users').replaceChildren(...members.map(person))
     $('#today').textContent = new Date().toLocaleDateString('fa-IR', { weekday: 'long', month: 'long', day: 'numeric' })
-    $('#total').textContent = fa(users.length) + ' عضو  •  ' + fa(messages.length) + ' پیام'
+    $('#total').textContent = fa(users.length) + ' عضو  •  ' + fa(shown.length) + (query ? ' نتیجه' : ' پیام')
     for (const mode of ['recent', 'sorted']) {
       $('#' + mode).classList.toggle('active', !query && order === mode)
     }
@@ -125,6 +119,7 @@ async function refresh(reset = true) {
       empty('اولین پیام را تو بنویس!', 'گفت‌وگو را با یک سلام شروع کن.'))
     if (reset) feed.scrollTop = 0
   } catch (error) {
+    if (current !== revision) return
     notify(error)
     $('#total').textContent = 'دریافت اطلاعات ناموفق بود'
   } finally {

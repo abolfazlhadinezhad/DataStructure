@@ -88,8 +88,9 @@ class Messenger {
   send(sender, text) {
     check(this.users.get(sender), 'ابتدا وارد شوید.', 401)
     check(clean(text, 2000), 'متن پیام باید بین ۱ تا ۲۰۰۰ نویسه باشد.')
-    let id
-    do { id = randomInt(100000, 1000000) } while (this.tree.search(id))
+    check(this.stack.size < 900000, 'همهٔ شناسه‌های شش‌رقمی در استفاده‌اند.', 409)
+    let id = randomInt(100000, 1000000)
+    while (this.tree.search(id)) id = id === 999999 ? 100000 : id + 1
     const message = new Message(id, sender, text.trim())
     this.tree.insert(message)
     this.stack.push(message)

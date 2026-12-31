@@ -1,6 +1,7 @@
 class Stack {
   constructor() {
     this.top = null
+    this.size = 0
   }
 
   is_empty() { return this.top === null }
@@ -8,12 +9,14 @@ class Stack {
 
   push(data) {
     this.top = { data, next: this.top }
+    this.size++
   }
 
   pop() {
     if (this.is_empty()) return null
     const { data, next } = this.top
     this.top = next
+    this.size--
     return data
   }
 
@@ -36,6 +39,7 @@ class Stack {
       if (node.data.id === id) {
         if (previous) previous.next = node.next
         else this.top = node.next
+        this.size--
         return true
       }
       previous = node

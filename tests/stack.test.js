@@ -26,5 +26,6 @@ test('recent restores references and removal preserves order', () => {
   assert.equal(s.remove(9), false)
   assert.deepEqual(s.recent(), [messages[2], messages[0]])
   assert.ok(s.remove(1))
+  assert.equal(s.size, 1)
   assert.equal(s.peek(), messages[0])
 })
