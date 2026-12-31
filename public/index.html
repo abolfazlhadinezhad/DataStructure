@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آوا | گفت‌وگوی عمومی</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <div class="shell">
+    <button id="shade" aria-label="بستن منو" hidden></button>
+    <aside id="side">
+      <div class="brand"><img src="/assets/logo.svg" alt="">آوا<button class="mobile" data-icon="close" aria-label="بستن فهرست"></button></div>
+      <nav>
+        <button class="active" data-icon="chat" id="room">گفت‌وگوی عمومی</button>
+        <button data-icon="tree" id="visualize">ساختمان داده‌ها</button>
+      </nav>
+      <h2><i data-icon="users"></i>اعضای گفت‌وگو <small id="count"></small></h2>
+      <div id="users"></div>
+      <div id="me"><button data-icon="exit" id="logout" title="خروج از حساب" aria-label="خروج از حساب"></button></div>
+    </aside>
+    <main class="room">
+      <header>
+        <button class="mobile" id="menu" data-icon="menu" aria-label="نمایش اعضا و منو"></button>
+        <div class="room-icon"><i data-icon="chat"></i></div>
+        <div><h1>گفت‌وگوی عمومی</h1><small id="total">در حال دریافت پیام‌ها…</small></div>
+        <form id="search" role="search">
+          <button data-icon="search" aria-label="جستجو" title="جستجو"></button>
+          <input inputmode="numeric" maxlength="7" placeholder="جستجو با شناسهٔ پیام" aria-label="شناسهٔ پیام">
+          <button type="button" data-icon="close" hidden aria-label="پاک کردن جستجو"></button>
+        </form>
+        <button id="refresh" data-icon="refresh" title="به‌روزرسانی" aria-label="به‌روزرسانی"></button>
+      </header>
+      <div class="toolbar">
+        <button data-icon="clock" class="active" id="recent">پیام‌های اخیر</button>
+        <button data-icon="sort" id="sorted">ترتیب شناسه</button>
+        <span id="today"></span>
+      </div>
+      <section id="feed" aria-label="پیام‌ها"></section>
+      <form id="compose" class="write">
+        <textarea rows="1" maxlength="2000" dir="auto" aria-label="متن پیام" placeholder="پیامت را بنویس…"></textarea>
+        <button class="primary" data-icon="send">ارسال</button>
+      </form>
+    </main>
+  </div>
+  <dialog id="thread" aria-labelledby="thread-title">
+    <header><h2 id="thread-title">پاسخ‌ها</h2><button data-icon="close" aria-label="بستن"></button></header>
+    <section id="chain"></section>
+    <form id="respond" class="write">
+      <textarea rows="1" maxlength="2000" dir="auto" placeholder="پاسخت را بنویس…" aria-label="متن پاسخ"></textarea>
+      <button class="primary" data-icon="send">ارسال</button>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">پیام حذف شود؟</h2>
+    <p>این پیام و همهٔ پاسخ‌هایش برای تمام اعضا حذف می‌شوند.</p>
+    <form method="dialog"><button value="cancel">انصراف</button><button class="danger" value="delete">حذف پیام</button></form>
+  </dialog>
+  <dialog id="diagram" aria-labelledby="diagram-title">
+    <header><h2 id="diagram-title">ساختمان داده‌ها</h2><button data-icon="close" aria-label="بستن"></button></header>
+    <nav>
+      <button data-icon="stack">پشته</button><button data-icon="tree">درخت جستجو</button>
+      <button data-icon="link">لیست پیوندی</button><button data-icon="hash">جدول هش</button>
+    </nav>
+    <section id="drawing"></section>
+  </dialog>
+  <div role="alert" id="toast" hidden></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
