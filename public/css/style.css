@@ -179,4 +179,33 @@ dialog header { padding: 14px 24px; }
   #chain { padding: 10px; }
   #chain article:not(:first-child) { margin-right: 12px; }
 }
+#diagram { width: min(820px, 94vw); }
+#diagram nav { padding: 14px 18px; display: grid; grid-template-columns: repeat(4, 1fr); font-size: 14px; }
+#drawing { background: var(--paper); padding: 24px 26px 35px; text-align: center; min-height: min(390px, 45vh); }
+#drawing .hint { margin: 4px 0 22px; }
+.entry, .buckets div, #drawing select { border: 1px solid #d9dfef; background: white; border-radius: 13px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-size: 14px; }
+.entry, #drawing select { width: min(530px, 100%); margin: 7px auto; }
+.entry:first-of-type { background: var(--pale); border-color: #889bff; }
+.entry b, .buckets b { color: var(--blue); background: #e3e8ff; border-radius: 7px; padding: 1px 8px; }
+.entry bdi { color: var(--blue); font-size: 13px; flex: none; }
+.entry span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; flex: 1; }
+.pointer { color: var(--blue); font: bold 22px/1 sans-serif; }
+#drawing select { margin-bottom: 20px; padding: 8px 12px; }
+.buckets { display: grid; grid-template-columns: 1fr 1fr; direction: ltr; gap: 7px; }
+.buckets div { padding: 6px 9px; color: var(--muted); text-align: left; overflow-wrap: anywhere; }
+.buckets b { width: 35px; flex: none; text-align: center; }
+.buckets .collision { border-color: #efb35e; background: #fff5e0; color: #824200; }
+.canvas { overflow: auto; direction: ltr; background: radial-gradient(#dbe0f2 .9px, transparent 1px) 0 0/15px 15px; }
+.tree { width: auto; height: auto; stroke: #91a3fa; }
+.tree rect { fill: white; }
+.tree text { fill: var(--blue); font-size: 15px; font-weight: 600; stroke: none; }
+.tree .root { fill: var(--blue); }
+.tree .root + text { fill: white; }
+@media (max-width: 640px) {
+  #diagram nav { grid-template-columns: 1fr 1fr; padding: 8px; gap: 2px; }
+  #drawing { padding: 15px 10px; }
+  .entry { flex-wrap: wrap; gap: 6px; padding: 9px; }
+  .entry span { flex: 1 0 100%; order: 3; white-space: normal; overflow-wrap: anywhere; }
+  .buckets { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
