@@ -1,0 +1,16 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const LinkedList = require('../data_structures/linked_list')
+
+test('head, tail and next follow insertion order', () => {
+  const list = new LinkedList()
+  assert.deepEqual(list.get_all_replies(), [])
+  list.add_reply('first')
+  assert.equal(list.head, list.tail)
+  list.add_reply('second')
+  list.add_reply('third')
+  assert.equal(list.head.next.next, list.tail)
+  assert.equal(list.tail.next, null)
+  assert.equal(list.size, 3)
+  assert.deepEqual(list.get_all_replies(), ['first', 'second', 'third'])
+})

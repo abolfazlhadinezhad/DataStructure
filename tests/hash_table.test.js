@@ -1,0 +1,18 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const HashTable = require('../data_structures/hash_table')
+
+test('real collision with distinct keys, duplicate and chain deletion', () => {
+  const table = new HashTable(5)
+  assert.equal(table.hash_function('a'), table.hash_function('f'))
+  for (const key of ['a', 'f', 'k']) assert.ok(table.insert(key, { key }))
+  assert.equal(table.insert('f', {}), false)
+  assert.equal(table.get('f').key, 'f')
+  assert.ok(table.delete('f'))
+  assert.equal(table.get('f'), null)
+  assert.equal(table.delete('f'), false)
+  assert.equal(table.get('a').key, 'a')
+  assert.equal(table.get('k').key, 'k')
+  assert.ok(table.delete('k'))
+  assert.deepEqual([...table.values()], [{ key: 'a' }])
+})
